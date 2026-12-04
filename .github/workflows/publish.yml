@@ -27,7 +27,7 @@ concurrency:
 jobs:
   publish:
     # Note we should specify a commit hash here - but it does not exist yet. To be replaced with a commit hash once the workflow is merged into main.
-    uses: DEFRA/grants-config-workflows/.github/workflows/publish-config.yml@main
+    uses: DEFRA/grants-config-bootstrap/reusable-workflows/publish/publish-config.yml@main
     with:
       aws_account_id: '094954420758'
       commit_message: ${{ inputs.commit_message }}
