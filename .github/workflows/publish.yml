@@ -31,5 +31,3 @@ jobs:
     with:
       aws_account_id: '094954420758'
       commit_message: ${{ inputs.commit_message }}
-    secrets:
-      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
