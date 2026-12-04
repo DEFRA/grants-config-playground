@@ -55,6 +55,7 @@
     "brace-expansion": "5.0.13",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
+    "cross-spawn": "7.1.2",
     "hapi-pino": "13.0.0",
     "hapi-pulse": "4.0.0",
     "joi": "18.3.2",
@@ -76,7 +77,9 @@
   },
   "overrides": {
     "eslint": "10.15.0",
-    "brace-expansion": "5.0.13"
+    "brace-expansion": "5.0.13",
+    "cross-spawn": "7.1.2",
+    "joi": "18.3.2"
   },
   "release-it": {
     "npm": {
