@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.1
+
+### Patch Changes
+
+- 6f1ec5d: playground config to test reusable workflow
+
 ## 7.0.0
 
 ### Major Changes
