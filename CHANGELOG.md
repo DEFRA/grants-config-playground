@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.2
+
+### Patch Changes
+
+- 065dfd3: test release
+
 ## 7.0.1
 
 ### Patch Changes
