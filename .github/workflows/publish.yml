@@ -26,7 +26,7 @@ concurrency:
 
 jobs:
   publish:
-    uses: DEFRA/grants-config-bootstrap/reusable-workflows/publish/publish-config.yml@a823d325d2d8bf9fc9159f4e2747b49b31825b3e
+    uses: DEFRA/grants-config-bootstrap/.github/workflows/reusable/publish/publish-config.yml@0a0e05201b0854d232bb8e9f6411c92fc1e32d70
     with:
       aws_account_id: '094954420758'
       commit_message: ${{ inputs.commit_message }}
