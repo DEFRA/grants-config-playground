@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.3
+
+### Patch Changes
+
+- 3709936: forcing new deployment for feature control
+
 ## 7.0.2
 
 ### Patch Changes
