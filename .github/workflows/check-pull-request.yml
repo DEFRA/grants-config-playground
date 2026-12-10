@@ -16,6 +16,6 @@ permissions:
 
 jobs:
   check-pull-request:
-    uses: DEFRA/grants-config-bootstrap/.github/workflows/check-pull-request.yml@e67ae72a0dea2f2250cabd99436ac283f30ad027
+    uses: DEFRA/grants-config-bootstrap/.github/workflows/check-pull-request.yml@5b7dfaf2b7f212c61402b49033f1dfc625713afa
     with:
       run_journey_tests: false
