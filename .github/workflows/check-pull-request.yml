@@ -12,39 +12,5 @@ on:
       - ready_for_review
 
 jobs:
-  pr-validator:
-    name: Run Pull Request Checks
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #7.0.1
-        with:
-          fetch-depth: 0
-
-      - name: Test code and Create Test Coverage Reports
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 #7.1.0
-        with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Security audit
-        run: npm run security-audit
-
-      - run: |
-          npm ci
-          npm run format:check
-          npm run lint
-          npm test
-
-      - name: Test Docker Image Build
-        run: |
-          set +e
-          docker build --no-cache --tag cdp-node-backend-template .
-          exit $?
-
-      - name: SonarCloud Scan
-        if: github.actor != 'dependabot[bot]'
-        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 #8.5.1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  check-pull-request:
+    uses: DEFRA/grants-config-bootstrap/.github/workflows/check-pull-request.yml@991176fbce0b66867fc8dd0611df34c714ad929a
