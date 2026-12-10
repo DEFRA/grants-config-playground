@@ -42,7 +42,7 @@
   "author": "Defra DDTS",
   "license": "OGL-UK-3.0",
   "dependencies": {
-    "@aws-sdk/client-s3": "3.1169.0",
+    "@aws-sdk/client-s3": "3.1184.0",
     "@defra/cdp-auditing": "0.7.0",
     "@defra/cdp-metrics": "0.6.1",
     "@defra/feature-controls-client": "0.1.0",
@@ -51,12 +51,12 @@
     "@defra/hapi-tracing": "1.30.2",
     "@elastic/ecs-pino-format": "1.5.0",
     "@hapi/boom": "10.0.1",
-    "@hapi/hapi": "21.4.13",
+    "@hapi/hapi": "21.4.14",
     "aws4": "1.13.2",
-    "brace-expansion": "5.0.13",
+    "brace-expansion": "5.1.2",
     "convict": "6.2.5",
     "convict-format-with-validator": "6.2.0",
-    "cross-spawn": "7.1.2",
+    "cross-spawn": "8.0.0",
     "hapi-pino": "13.0.0",
     "hapi-pulse": "4.0.0",
     "joi": "18.3.2",
@@ -78,8 +78,8 @@
   },
   "overrides": {
     "eslint": "10.15.0",
-    "brace-expansion": "5.0.13",
-    "cross-spawn": "7.1.2",
+    "brace-expansion": "5.1.2",
+    "cross-spawn": "8.0.0",
     "joi": "18.3.2"
   },
   "release-it": {
