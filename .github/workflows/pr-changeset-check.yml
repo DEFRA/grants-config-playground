@@ -1,4 +1,4 @@
-name: PR check changeset check
+name: validate-changeset-check
 
 on:
   pull_request:
