@@ -5,7 +5,8 @@ on:
     types: [opened, edited, synchronize, reopened]
 
 jobs:
-  validate-changeset-check:
+  changeset-check:
+    name: Changeset Check
     uses: DEFRA/grants-config-bootstrap/.github/workflows/pr-changeset-check.yml@0b3db3e819aeca9435f89b707b8137aa8ab7450c
     with:
       include_test_directory: false

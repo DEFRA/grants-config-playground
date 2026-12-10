@@ -9,7 +9,8 @@ permissions:
   id-token: write
 
 jobs:
-  check-pull-request:
+  pr-check:
+    name: PR Check
     uses: DEFRA/grants-config-bootstrap/.github/workflows/check-pull-request.yml@0b3db3e819aeca9435f89b707b8137aa8ab7450c
     with:
       run_journey_tests: false
