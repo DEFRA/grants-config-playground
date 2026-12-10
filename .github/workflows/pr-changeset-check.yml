@@ -6,4 +6,4 @@ on:
 
 jobs:
   validate-changeset-check:
-    uses: DEFRA/grants-config-bootstrap/.github/workflows/pr-changeset-check.yml@991176fbce0b66867fc8dd0611df34c714ad929a
+    uses: DEFRA/grants-config-bootstrap/.github/workflows/pr-changeset-check.yml@e67ae72a0dea2f2250cabd99436ac283f30ad027
