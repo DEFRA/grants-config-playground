@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.4
+
+### Patch Changes
+
+- 2246ab5: Testing out the reusable PR flows and new required checks
+
 ## 7.0.3
 
 ### Patch Changes
