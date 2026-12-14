@@ -1,0 +1,13 @@
+[
+  {
+    "name": "playground-applications-processor",
+    "outputFileNamePrefix": "playground-applications",
+    "columnDefinitions": [
+      {
+        "columnName": "CRN",
+        "eventField": "crn",
+        "handlerType": "valueOrEmptyString"
+      }
+    ]
+  }
+]
