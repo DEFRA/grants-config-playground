@@ -7,6 +7,10 @@
         "columnName": "CRN",
         "eventField": "crn",
         "handlerType": "valueOrEmptyString"
+      },
+      {
+        "columnName": "SBI",
+        "eventField": "sbi"
       }
     ]
   }
