@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.5
+
+### Patch Changes
+
+- 8d0b246: reporting config, add basic reporting/processors.json file
+
 ## 7.0.4
 
 ### Patch Changes
