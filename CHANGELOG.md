@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.7
+
+### Patch Changes
+
+- aa139f9: new release
+
 ## 7.0.6
 
 ### Patch Changes
