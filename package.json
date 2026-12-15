@@ -1,6 +1,6 @@
 {
   "name": "grants-config-playground",
-  "version": "7.0.6",
+  "version": "7.0.7",
   "description": "grants-config-playground",
   "main": "src/index.js",
   "type": "module",
