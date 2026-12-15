@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.8
+
+### Patch Changes
+
+- 22c13d3: Changing the feature-controls-client version
+
 ## 7.0.7
 
 ### Patch Changes
