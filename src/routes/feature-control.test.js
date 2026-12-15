@@ -83,4 +83,38 @@ describe('feature-control routes', () => {
       expect(result).toEqual({ exampleNumberList: [], doesNotExist: false })
     })
   })
+
+  describe('GET /feature-control-changes', () => {
+    it('is configured', async () => {
+      const { featureControlChanges } = await importRoutes()
+      expect(featureControlChanges.method).toBe('GET')
+      expect(featureControlChanges.path).toBe('/feature-control-changes')
+    })
+
+    it('returns the messages recorded by the custom onChange functions', async () => {
+      brokerReturns((request) =>
+        request.url.endsWith('/EXAMPLE_NUMBER') ? found(42) : found(true)
+      )
+      const { featureControlChanges } = await importRoutes()
+
+      const result = await featureControlChanges.handler({}, mockH())
+
+      expect(result).toEqual({
+        EXAMPLE_NUMBER: 'EXAMPLE_NUMBER has been changed to 42',
+        EXAMPLE_TOGGLE: 'EXAMPLE_TOGGLE has been changed to true'
+      })
+    })
+
+    it('records the convict-bound flag against its validated config value', async () => {
+      brokerReturns((request) =>
+        request.url.endsWith('/EXAMPLE_NUMBER') ? found(42) : notFound()
+      )
+      const { featureControlChanges } = await importRoutes()
+      const { config } = await import('#/config.js')
+
+      await featureControlChanges.handler({}, mockH())
+
+      expect(config.get('featureControls.exampleNumber')).toBe(42)
+    })
+  })
 })

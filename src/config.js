@@ -94,6 +94,11 @@ export const config = convict({
       format: Array,
       default: []
     },
+    exampleNumber: {
+      doc: 'Driven by the EXAMPLE_NUMBER feature control',
+      format: Number,
+      default: 0
+    },
     doesNotExist: {
       doc: 'Driven by the DOES_NOT_EXIST feature control, which is not registered on the broker so the default is always used',
       format: Boolean,

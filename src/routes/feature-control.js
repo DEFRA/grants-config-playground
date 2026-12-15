@@ -4,11 +4,27 @@ import { config } from '#/config.js'
 
 const EXAMPLE_NUMBER_LIST_PATH = 'featureControls.exampleNumberList'
 const DOES_NOT_EXIST_PATH = 'featureControls.doesNotExist'
+const EXAMPLE_NUMBER_PATH = 'featureControls.exampleNumber'
+
+// Dev harness for the v1.3.0 onChange hook: each custom function records the
+// value it was handed, so GET /feature-control-changes can report what the
+// client pushed through. EXAMPLE_NUMBER is convict-bound; EXAMPLE_TOGGLE is
+// not, proving the hook fires with or without a configPath.
+const changes = {}
+const recordChange = (flag) => (value) => {
+  changes[flag] = `${flag} has been changed to ${JSON.stringify(value)}`
+}
+
 const featureControls = new FeatureControls({
   configObject: config,
   featureSetup: {
     EXAMPLE_NUMBER_LIST: { configPath: EXAMPLE_NUMBER_LIST_PATH },
-    DOES_NOT_EXIST: { configPath: DOES_NOT_EXIST_PATH }
+    DOES_NOT_EXIST: { configPath: DOES_NOT_EXIST_PATH },
+    EXAMPLE_NUMBER: {
+      configPath: EXAMPLE_NUMBER_PATH,
+      onChange: recordChange('EXAMPLE_NUMBER')
+    },
+    EXAMPLE_TOGGLE: { onChange: recordChange('EXAMPLE_TOGGLE') }
   }
 })
 
@@ -42,5 +58,22 @@ export const featureControlValues = {
       exampleNumberList: config.get(EXAMPLE_NUMBER_LIST_PATH),
       doesNotExist: config.get(DOES_NOT_EXIST_PATH)
     })
+  }
+}
+
+export const featureControlChanges = {
+  method: 'GET',
+  path: '/feature-control-changes',
+  handler: async (_request, h) => {
+    // Fetching both flags drives the onChange hooks, which populate `changes`.
+    // EXAMPLE_NUMBER defaults to its current config value so an absent flag
+    // leaves the bound entry unchanged; EXAMPLE_TOGGLE has no config anchor.
+    await Promise.all([
+      featureControls.getFeature('EXAMPLE_NUMBER', {
+        defaultValue: config.get(EXAMPLE_NUMBER_PATH)
+      }),
+      featureControls.getFeature('EXAMPLE_TOGGLE', { defaultValue: false })
+    ])
+    return h.response(changes)
   }
 }
