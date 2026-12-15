@@ -87,6 +87,18 @@ export const config = convict({
       default: 'x-cdp-request-id',
       env: 'TRACING_HEADER'
     }
+  },
+  featureControls: {
+    exampleNumberList: {
+      doc: 'Driven by the EXAMPLE_NUMBER_LIST feature control',
+      format: Array,
+      default: []
+    },
+    doesNotExist: {
+      doc: 'Driven by the DOES_NOT_EXIST feature control, which is not registered on the broker so the default is always used',
+      format: Boolean,
+      default: false
+    }
   }
 })
 
