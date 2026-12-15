@@ -2,11 +2,13 @@ import { FeatureControls } from '@defra/feature-controls-client'
 
 import { config } from '#/config.js'
 
+const EXAMPLE_NUMBER_LIST_PATH = 'featureControls.exampleNumberList'
+const DOES_NOT_EXIST_PATH = 'featureControls.doesNotExist'
 const featureControls = new FeatureControls({
   configObject: config,
   featureSetup: {
-    EXAMPLE_NUMBER_LIST: { configPath: 'featureControls.exampleNumberList' },
-    DOES_NOT_EXIST: { configPath: 'featureControls.doesNotExist' }
+    EXAMPLE_NUMBER_LIST: { configPath: EXAMPLE_NUMBER_LIST_PATH },
+    DOES_NOT_EXIST: { configPath: DOES_NOT_EXIST_PATH }
   }
 })
 
@@ -30,15 +32,15 @@ export const featureControlValues = {
     // value, leaving its entry unchanged.
     await Promise.all([
       featureControls.getFeature('EXAMPLE_NUMBER_LIST', {
-        defaultValue: config.get('featureControls.exampleNumberList')
+        defaultValue: config.get(EXAMPLE_NUMBER_LIST_PATH)
       }),
       featureControls.getFeature('DOES_NOT_EXIST', {
-        defaultValue: config.get('featureControls.doesNotExist')
+        defaultValue: config.get(DOES_NOT_EXIST_PATH)
       })
     ])
     return h.response({
-      exampleNumberList: config.get('featureControls.exampleNumberList'),
-      doesNotExist: config.get('featureControls.doesNotExist')
+      exampleNumberList: config.get(EXAMPLE_NUMBER_LIST_PATH),
+      doesNotExist: config.get(DOES_NOT_EXIST_PATH)
     })
   }
 }
