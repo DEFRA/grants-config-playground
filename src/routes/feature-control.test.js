@@ -1,0 +1,86 @@
+import { describe, it, expect, beforeEach, vi } from 'vitest'
+
+// The broker is the only external system these routes touch, and the client
+// reaches it over fetch, which the test setup mocks globally. Each test resets
+// modules so the module-level FeatureControls client and the convict config it
+// binds to start fresh, with no cached values or state bleeding between tests.
+const importRoutes = () => import('#/routes/feature-control.js')
+
+const brokerReturns = (responder) => global.fetchMock.mockResponse(responder)
+
+const found = (value, scopes = []) => JSON.stringify({ value, scopes })
+
+const notFound = () => ({ status: 404 })
+
+const mockH = () => ({ response: vi.fn((payload) => payload) })
+
+describe('feature-control routes', () => {
+  beforeEach(() => {
+    vi.resetModules()
+  })
+
+  describe('GET /feature-control/{name}', () => {
+    it('is configured', async () => {
+      const { featureControl } = await importRoutes()
+      expect(featureControl.method).toBe('GET')
+      expect(featureControl.path).toBe('/feature-control/{name}')
+    })
+
+    it('returns the broker result for the named feature', async () => {
+      brokerReturns(found(true, ['grant.playground']))
+      const { featureControl } = await importRoutes()
+
+      const result = await featureControl.handler(
+        { params: { name: 'SOME_FLAG' } },
+        mockH()
+      )
+
+      expect(result).toEqual({ value: true, scopes: ['grant.playground'] })
+    })
+
+    it('falls back to the default when the feature is absent', async () => {
+      brokerReturns(notFound)
+      const { featureControl } = await importRoutes()
+
+      const result = await featureControl.handler(
+        { params: { name: 'MISSING' } },
+        mockH()
+      )
+
+      expect(result).toEqual({ value: false, scopes: [] })
+    })
+  })
+
+  describe('GET /feature-control-values', () => {
+    it('is configured', async () => {
+      const { featureControlValues } = await importRoutes()
+      expect(featureControlValues.method).toBe('GET')
+      expect(featureControlValues.path).toBe('/feature-control-values')
+    })
+
+    it('returns the convict-bound values fetched from the broker', async () => {
+      brokerReturns((request) =>
+        request.url.endsWith('/EXAMPLE_NUMBER_LIST')
+          ? found([1, 2, 3])
+          : notFound()
+      )
+      const { featureControlValues } = await importRoutes()
+
+      const result = await featureControlValues.handler({}, mockH())
+
+      expect(result).toEqual({
+        exampleNumberList: [1, 2, 3],
+        doesNotExist: false
+      })
+    })
+
+    it('leaves the config defaults when both flags are absent', async () => {
+      brokerReturns(notFound)
+      const { featureControlValues } = await importRoutes()
+
+      const result = await featureControlValues.handler({}, mockH())
+
+      expect(result).toEqual({ exampleNumberList: [], doesNotExist: false })
+    })
+  })
+})
