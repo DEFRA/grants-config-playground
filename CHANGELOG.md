@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.10
+
+### Patch Changes
+
+- e6098ba: Releasing custom function tests
+
 ## 7.0.9
 
 ### Patch Changes
