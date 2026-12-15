@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.9
+
+### Patch Changes
+
+- 898d2ec: Testing the convict changes
+
 ## 7.0.8
 
 ### Patch Changes
