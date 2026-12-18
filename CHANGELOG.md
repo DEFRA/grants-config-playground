@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.11
+
+### Patch Changes
+
+- c64751b: Fix node vulnerabilities
+
 ## 7.0.10
 
 ### Patch Changes
