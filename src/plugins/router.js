@@ -1,6 +1,7 @@
 import { health } from '#/routes/health.js'
 import {
   featureControl,
+  featureControlScopes,
   featureControlValues,
   featureControlChanges
 } from '#/routes/feature-control.js'
@@ -12,6 +13,7 @@ export const router = {
       server.route([
         health,
         featureControl,
+        featureControlScopes,
         featureControlValues,
         featureControlChanges
       ])

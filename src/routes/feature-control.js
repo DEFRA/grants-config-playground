@@ -39,6 +39,20 @@ export const featureControl = {
   }
 }
 
+export const featureControlScopes = {
+  method: 'GET',
+  path: '/feature-control-scopes/{name}',
+  handler: async (request, h) => {
+    // getFeatureScopes returns the whole scope-map (value keyed by scope)
+    // rather than resolving a single scope, so this demonstrates the full map
+    // a v2 feature carries. An absent flag yields { default: <defaultValue> }.
+    const result = await featureControls.getFeatureScopes(request.params.name, {
+      defaultValue: false
+    })
+    return h.response(result)
+  }
+}
+
 export const featureControlValues = {
   method: 'GET',
   path: '/feature-control-values',

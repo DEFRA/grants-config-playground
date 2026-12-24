@@ -51,6 +51,43 @@ describe('feature-control routes', () => {
     })
   })
 
+  describe('GET /feature-control-scopes/{name}', () => {
+    it('is configured', async () => {
+      const { featureControlScopes } = await importRoutes()
+      expect(featureControlScopes.method).toBe('GET')
+      expect(featureControlScopes.path).toBe('/feature-control-scopes/{name}')
+    })
+
+    it('returns the whole scope-map for the named feature', async () => {
+      brokerReturns(
+        found({ default: 2, 'grant.playground': 5 }, ['grant.playground'])
+      )
+      const { featureControlScopes } = await importRoutes()
+
+      const result = await featureControlScopes.handler(
+        { params: { name: 'EXAMPLE_NUMBER' } },
+        mockH()
+      )
+
+      expect(result).toEqual({
+        value: { default: 2, 'grant.playground': 5 },
+        scopes: ['grant.playground']
+      })
+    })
+
+    it('wraps the default as a scope-map when the feature is absent', async () => {
+      brokerReturns(notFound)
+      const { featureControlScopes } = await importRoutes()
+
+      const result = await featureControlScopes.handler(
+        { params: { name: 'MISSING' } },
+        mockH()
+      )
+
+      expect(result).toEqual({ value: { default: false }, scopes: [] })
+    })
+  })
+
   describe('GET /feature-control-values', () => {
     it('is configured', async () => {
       const { featureControlValues } = await importRoutes()
