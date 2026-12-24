@@ -1,5 +1,11 @@
 # grants-config-playground
 
+## 7.0.12
+
+### Patch Changes
+
+- 766ac0c: Testing method
+
 ## 7.0.11
 
 ### Patch Changes
